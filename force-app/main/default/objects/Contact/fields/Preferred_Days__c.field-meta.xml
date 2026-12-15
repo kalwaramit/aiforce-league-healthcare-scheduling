@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Patient appointment preference: the weekdays the patient can come in. Empty means any weekday.</description>
+    <fullName>Preferred_Days__c</fullName>
+    <inlineHelpText>The weekdays the patient can come in. Leave empty for any weekday.</inlineHelpText>
+    <label>Preferred Days</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <default>false</default>
+                <fullName>Monday</fullName>
+                <label>Monday</label>
+            </value>
+            <value>
+                <default>false</default>
+                <fullName>Tuesday</fullName>
+                <label>Tuesday</label>
+            </value>
+            <value>
+                <default>false</default>
+                <fullName>Wednesday</fullName>
+                <label>Wednesday</label>
+            </value>
+            <value>
+                <default>false</default>
+                <fullName>Thursday</fullName>
+                <label>Thursday</label>
+            </value>
+            <value>
+                <default>false</default>
+                <fullName>Friday</fullName>
+                <label>Friday</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>5</visibleLines>
+</CustomField>

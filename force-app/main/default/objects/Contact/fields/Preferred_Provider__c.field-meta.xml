@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Patient appointment preference: the doctor (service resource) the patient wants to see. Read it with If Provider Is Unavailable: with Wait for My Provider, rebook only with this doctor; with Book Another Provider, prefer this doctor and fall back to another doctor with the same specialty.</description>
+    <fullName>Preferred_Provider__c</fullName>
+    <inlineHelpText>The doctor the patient prefers to see.</inlineHelpText>
+    <label>Preferred Provider</label>
+    <referenceTo>ServiceResource</referenceTo>
+    <relationshipLabel>Patients Preferring This Provider</relationshipLabel>
+    <relationshipName>Preferring_Patients</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Lookup</type>
+</CustomField>

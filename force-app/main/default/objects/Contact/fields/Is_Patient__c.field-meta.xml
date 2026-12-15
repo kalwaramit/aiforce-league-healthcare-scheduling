@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <defaultValue>false</defaultValue>
+    <description>Marks a person account as a patient of the clinic, so the Accounts tab's Patients list view can tell patients apart from doctors, referring clinicians and other person accounts (all of them are person accounts of type Individual). Script 09 ticks it for the kit's demo patients (IAM kit).</description>
+    <fullName>Is_Patient__c</fullName>
+    <inlineHelpText>Tick for a patient of the clinic. Patients show in the Accounts tab's Patients list view; doctors and other contacts stay unticked.</inlineHelpText>
+    <label>Is Patient</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Checkbox</type>
+</CustomField>

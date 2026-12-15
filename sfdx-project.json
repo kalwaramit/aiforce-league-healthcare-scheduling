@@ -1,0 +1,11 @@
+{
+  "packageDirectories": [
+    {
+      "path": "force-app",
+      "default": true
+    }
+  ],
+  "name": "aiforce-league-healthcare-scheduling",
+  "namespace": "",
+  "sourceApiVersion": "68.0"
+}

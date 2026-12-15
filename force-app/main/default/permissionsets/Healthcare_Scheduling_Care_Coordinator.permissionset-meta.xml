@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses>
+        <apexClass>GenerateReschedulingPlan</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <description>Runtime access to the healthcare scheduling Flow and invocable Apex entry point.</description>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>RegisterDoctorAbsence</flow>
+    </flowAccesses>
+    <label>Healthcare Scheduling Care Coordinator</label>
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>RunFlow</name>
+    </userPermissions>
+</PermissionSet>

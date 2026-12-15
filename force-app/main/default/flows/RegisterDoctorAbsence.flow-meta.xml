@@ -1,0 +1,587 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <assignmentItems>
+            <assignToReference>DoctorCount</assignToReference>
+            <operator>AssignCount</operator>
+            <value>
+                <elementReference>Doctors</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_Doctor_Count</targetReference>
+        </connector>
+        <description>Counts the active doctors that matched the name.</description>
+        <label>Count Doctors</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <name>Count_Doctors</name>
+    </assignments>
+    <assignments>
+        <assignmentItems>
+            <assignToReference>Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>AMBIGUOUS_DOCTOR</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Message</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>More than one active doctor matches the name provided. No absence was created.</stringValue>
+            </value>
+        </assignmentItems>
+        <label>Set Ambiguous Result</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <name>Set_Ambiguous_Result</name>
+    </assignments>
+    <assignments>
+        <assignmentItems>
+            <assignToReference>Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>CREATED</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Message</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>The absence was registered.</stringValue>
+            </value>
+        </assignmentItems>
+        <label>Set Created Result</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <name>Set_Created_Result</name>
+    </assignments>
+    <assignments>
+        <assignmentItems>
+            <assignToReference>DoctorId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Loop_Doctors.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Doctors</targetReference>
+        </connector>
+        <label>Set Doctor Id</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <name>Set_Doctor_Id</name>
+    </assignments>
+    <assignments>
+        <assignmentItems>
+            <assignToReference>Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>DOCTOR_NOT_FOUND</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Message</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>No active doctor matches the name provided.</stringValue>
+            </value>
+        </assignmentItems>
+        <label>Set Doctor Not Found Result</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <name>Set_Doctor_Not_Found_Result</name>
+    </assignments>
+    <assignments>
+        <assignmentItems>
+            <assignToReference>Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>ERROR</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Message</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>The request could not be completed. No absence was created.</stringValue>
+            </value>
+        </assignmentItems>
+        <label>Set Error Result</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <name>Set_Error_Result</name>
+    </assignments>
+    <assignments>
+        <assignmentItems>
+            <assignToReference>AbsenceId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ExistingAbsence.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>EXISTING</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Message</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>An identical absence already exists. No new absence was created.</stringValue>
+            </value>
+        </assignmentItems>
+        <label>Set Existing Result</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <name>Set_Existing_Result</name>
+    </assignments>
+    <assignments>
+        <assignmentItems>
+            <assignToReference>Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>INVALID_INPUT</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Message</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FormulaInvalidReason</elementReference>
+            </value>
+        </assignmentItems>
+        <label>Set Invalid Result</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <name>Set_Invalid_Result</name>
+    </assignments>
+    <assignments>
+        <assignmentItems>
+            <assignToReference>Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>UNAUTHORIZED</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Message</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>You do not have permission to register this absence. No absence was created.</stringValue>
+            </value>
+        </assignmentItems>
+        <label>Set Unauthorized Result</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <name>Set_Unauthorized_Result</name>
+    </assignments>
+    <decisions>
+        <defaultConnector>
+            <targetReference>Loop_Doctors</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Exactly one</defaultConnectorLabel>
+        <description>0 matches = not found, more than 1 = ambiguous (rejected, never the first match), exactly 1 = continue.</description>
+        <label>Check Doctor Count</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <name>Check_Doctor_Count</name>
+        <rules>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>DoctorCount</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <numberValue>0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Doctor_Not_Found_Result</targetReference>
+            </connector>
+            <label>No doctor</label>
+            <name>No_Doctor</name>
+        </rules>
+        <rules>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>DoctorCount</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <numberValue>1</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Ambiguous_Result</targetReference>
+            </connector>
+            <label>Ambiguous doctor</label>
+            <name>Ambiguous_Doctor</name>
+        </rules>
+    </decisions>
+    <decisions>
+        <defaultConnector>
+            <targetReference>Create_Absence</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>None found</defaultConnectorLabel>
+        <label>Check Existing Absence</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <name>Check_Existing_Absence</name>
+        <rules>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>ExistingAbsence.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Existing_Result</targetReference>
+            </connector>
+            <label>Absence exists</label>
+            <name>Absence_Exists</name>
+        </rules>
+    </decisions>
+    <decisions>
+        <defaultConnector>
+            <targetReference>Set_Error_Result</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Other error</defaultConnectorLabel>
+        <description>Routes any failed lookup or create. Access problems become UNAUTHORIZED; everything else is ERROR. Raw fault text is never returned to the caller.</description>
+        <label>Check Fault Type</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <name>Check_Fault_Type</name>
+        <rules>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>FormulaFaultIsAccess</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Unauthorized_Result</targetReference>
+            </connector>
+            <label>Access problem</label>
+            <name>Is_Access_Problem</name>
+        </rules>
+    </decisions>
+    <decisions>
+        <defaultConnector>
+            <targetReference>Get_Active_Doctors</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Inputs valid</defaultConnectorLabel>
+        <label>Validate Inputs</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <name>Validate_Inputs</name>
+        <rules>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>FormulaInvalidReason</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Invalid_Result</targetReference>
+            </connector>
+            <label>Inputs invalid</label>
+            <name>Inputs_Invalid</name>
+        </rules>
+    </decisions>
+    <description>Registers a doctor absence (ResourceAbsence) for the one active ServiceResource that matches the name. Returns the existing absence instead of creating a duplicate. Rejects blank, invalid, unknown and ambiguous requests. Never touches appointments. Runs in user mode.</description>
+    <formulas>
+        <dataType>String</dataType>
+        <description>Type to save: the supplied type, or Vacation (the picklist default) when none was given.</description>
+        <expression>IF(ISBLANK(TRIM({!AbsenceType})), "Vacation", {!FormulaNormalizedType})</expression>
+        <name>FormulaEffectiveType</name>
+    </formulas>
+    <formulas>
+        <dataType>Boolean</dataType>
+        <description>True when the fault is about permissions or access. In user mode, a field or object the user cannot read surfaces as "No such column" or "not supported".</description>
+        <expression>OR(
+CONTAINS(UPPER({!$Flow.FaultMessage}), "INSUFFICIENT_ACCESS"),
+CONTAINS(LOWER({!$Flow.FaultMessage}), "insufficient access"),
+CONTAINS(LOWER({!$Flow.FaultMessage}), "permission"),
+CONTAINS(LOWER({!$Flow.FaultMessage}), "no such column"),
+CONTAINS(LOWER({!$Flow.FaultMessage}), "inaccessible"),
+CONTAINS(LOWER({!$Flow.FaultMessage}), "not accessible"),
+CONTAINS(LOWER({!$Flow.FaultMessage}), "is not supported"),
+CONTAINS(LOWER({!$Flow.FaultMessage}), "not authorized"),
+CONTAINS(LOWER({!$Flow.FaultMessage}), "don't have access"),
+CONTAINS(LOWER({!$Flow.FaultMessage}), "do not have access"))</expression>
+        <name>FormulaFaultIsAccess</name>
+    </formulas>
+    <formulas>
+        <dataType>String</dataType>
+        <description>Reason the inputs are unusable, or blank when they are valid.</description>
+        <expression>IF(ISBLANK(TRIM({!DoctorName})), "Doctor name is required.",
+IF(ISBLANK({!AbsenceStart}), "Absence start date and time is required.",
+IF(ISBLANK({!AbsenceEnd}), "Absence end date and time is required.",
+IF({!AbsenceEnd} &lt;= {!AbsenceStart}, "Absence end must be after the start.",
+IF(AND(NOT(ISBLANK(TRIM({!AbsenceType}))), ISBLANK({!FormulaNormalizedType})), "Absence type must be Meeting, Medical, Training or Vacation.",
+"")))))</expression>
+        <name>FormulaInvalidReason</name>
+    </formulas>
+    <formulas>
+        <dataType>String</dataType>
+        <description>Type with its exact picklist spelling, or blank when it is not a valid type.</description>
+        <expression>CASE(LOWER(TRIM({!AbsenceType})), "meeting", "Meeting", "medical", "Medical", "training", "Training", "vacation", "Vacation", "")</expression>
+        <name>FormulaNormalizedType</name>
+    </formulas>
+    <formulas>
+        <dataType>String</dataType>
+        <expression>TRIM({!DoctorName})</expression>
+        <name>FormulaTrimmedName</name>
+    </formulas>
+    <interviewLabel>Register Doctor Absence {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Register Doctor Absence</label>
+    <loops>
+        <collectionReference>Doctors</collectionReference>
+        <description>Runs exactly once: this point is only reached when one doctor matched. It reads that doctor's Id without taking a collection index.</description>
+        <iterationOrder>Asc</iterationOrder>
+        <label>Loop Doctors</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <name>Loop_Doctors</name>
+        <nextValueConnector>
+            <targetReference>Set_Doctor_Id</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Get_Existing_Absence</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <assignRecordIdToReference>AbsenceId</assignRecordIdToReference>
+        <connector>
+            <targetReference>Set_Created_Result</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Check_Fault_Type</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>End</field>
+            <value>
+                <elementReference>AbsenceEnd</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ResourceId</field>
+            <value>
+                <elementReference>DoctorId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Start</field>
+            <value>
+                <elementReference>AbsenceStart</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Type</field>
+            <value>
+                <elementReference>FormulaEffectiveType</elementReference>
+            </value>
+        </inputAssignments>
+        <label>Create Absence</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <name>Create_Absence</name>
+        <object>ResourceAbsence</object>
+    </recordCreates>
+    <recordLookups>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Count_Doctors</targetReference>
+        </connector>
+        <description>All active doctors with this exact name, into a collection, so ambiguity can be detected.</description>
+        <faultConnector>
+            <targetReference>Check_Fault_Type</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>FormulaTrimmedName</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>IsActive</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <label>Get Active Doctors</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <name>Get_Active_Doctors</name>
+        <object>ServiceResource</object>
+        <outputReference>Doctors</outputReference>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Name</queriedFields>
+    </recordLookups>
+    <recordLookups>
+        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_Existing_Absence</targetReference>
+        </connector>
+        <description>An absence for the same doctor with exactly the same start and end (any type). The oldest wins, so the result is deterministic.</description>
+        <faultConnector>
+            <targetReference>Check_Fault_Type</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>ResourceId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>DoctorId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Start</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>AbsenceStart</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>End</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>AbsenceEnd</elementReference>
+            </value>
+        </filters>
+        <label>Get Existing Absence</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <name>Get_Existing_Absence</name>
+        <object>ResourceAbsence</object>
+        <outputReference>ExistingAbsence</outputReference>
+        <queriedFields>Id</queriedFields>
+        <sortField>CreatedDate</sortField>
+        <sortOrder>Asc</sortOrder>
+    </recordLookups>
+    <runInMode>UserMode</runInMode>
+    <start>
+        <connector>
+            <targetReference>Validate_Inputs</targetReference>
+        </connector>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </start>
+    <status>Active</status>
+    <variables>
+        <dataType>DateTime</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <name>AbsenceEnd</name>
+    </variables>
+    <variables>
+        <dataType>String</dataType>
+        <description>Id of the absence that was created or already existed. Empty when none.</description>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+        <name>AbsenceId</name>
+    </variables>
+    <variables>
+        <dataType>DateTime</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <name>AbsenceStart</name>
+    </variables>
+    <variables>
+        <dataType>String</dataType>
+        <description>Optional. Meeting, Medical, Training or Vacation. Blank means Vacation.</description>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <name>AbsenceType</name>
+    </variables>
+    <variables>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <name>DoctorCount</name>
+        <scale>0</scale>
+    </variables>
+    <variables>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <name>DoctorId</name>
+    </variables>
+    <variables>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <name>DoctorName</name>
+    </variables>
+    <variables>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <name>Doctors</name>
+        <objectType>ServiceResource</objectType>
+    </variables>
+    <variables>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <name>ExistingAbsence</name>
+        <objectType>ResourceAbsence</objectType>
+    </variables>
+    <variables>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+        <name>Message</name>
+    </variables>
+    <variables>
+        <dataType>String</dataType>
+        <description>CREATED, EXISTING, INVALID_INPUT, DOCTOR_NOT_FOUND, AMBIGUOUS_DOCTOR, UNAUTHORIZED or ERROR.</description>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+        <name>Status</name>
+    </variables>
+</Flow>

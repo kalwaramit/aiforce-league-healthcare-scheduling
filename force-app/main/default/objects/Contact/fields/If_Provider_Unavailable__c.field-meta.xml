@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Patient appointment preference: what to do with the patient's appointment when their doctor becomes unavailable (leave, absence). Book Another Provider: move it to another doctor with the same specialty who fits the other preferences. Wait for My Provider: rebook with the same doctor after they are back. Contact Me First: ask the patient before changing anything.</description>
+    <fullName>If_Provider_Unavailable__c</fullName>
+    <inlineHelpText>What to do with an appointment when the doctor becomes unavailable, for example on leave.</inlineHelpText>
+    <label>If Provider Is Unavailable</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <default>false</default>
+                <fullName>Book Another Provider</fullName>
+                <label>Book Another Provider</label>
+            </value>
+            <value>
+                <default>false</default>
+                <fullName>Wait for My Provider</fullName>
+                <label>Wait for My Provider</label>
+            </value>
+            <value>
+                <default>false</default>
+                <fullName>Contact Me First</fullName>
+                <label>Contact Me First</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

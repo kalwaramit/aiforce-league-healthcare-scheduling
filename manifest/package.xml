@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>GenerateReschedulingPlan</members>
+        <members>GenerateReschedulingPlanTest</members>
+        <members>ISchedulingSlotProvider</members>
+        <members>RegisterDoctorAbsenceFlowTest</members>
+        <members>ReschedulingModels</members>
+        <members>ReschedulingPlanner</members>
+        <members>ReschedulingSelector</members>
+        <members>SchedulerRestSlotProvider</members>
+        <members>StubSlotProvider</members>
+        <members>TestDataFactory</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>Contact.If_Provider_Unavailable__c</members>
+        <members>Contact.Is_Patient__c</members>
+        <members>Contact.Preferred_Contact_Method__c</members>
+        <members>Contact.Preferred_Days__c</members>
+        <members>Contact.Preferred_Provider_Gender__c</members>
+        <members>Contact.Preferred_Provider__c</members>
+        <members>Contact.Preferred_Time_of_Day__c</members>
+        <members>Contact.Scheduling_Notes__c</members>
+        <name>CustomField</name>
+    </types>
+    <types>
+        <members>RegisterDoctorAbsence</members>
+        <name>Flow</name>
+    </types>
+    <types>
+        <members>Healthcare_Scheduling_Care_Coordinator</members>
+        <name>PermissionSet</name>
+    </types>
+    <version>68.0</version>
+</Package>

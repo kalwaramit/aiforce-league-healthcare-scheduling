@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Patient appointment preference: anything about scheduling the picklists can't say, in plain words, for example "Only sees Dr. Martinez. Monday or Tuesday mornings." Read by people and by AI assistants rescheduling appointments.</description>
+    <fullName>Scheduling_Notes__c</fullName>
+    <inlineHelpText>Scheduling wishes in plain words, for example which doctor, days or times.</inlineHelpText>
+    <label>Scheduling Notes</label>
+    <length>1000</length>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

@@ -1,0 +1,13 @@
+.sf/
+.sfdx/
+.localdevserver/
+node_modules/
+coverage/
+test-results/
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+.DS_Store
